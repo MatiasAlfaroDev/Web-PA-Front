@@ -7,7 +7,10 @@ import {
 } from "@react-router/dev/routes";
 
 export default [
-  index("routes/home.tsx"),
+  index("routes/index.tsx"),
+
+  // La portada del teórico sigue disponible, ya no es la raíz.
+  route("inicio", "routes/home.tsx"),
 
   // Modo vitrina: el teórico de Minecraft, público y sin backend (ver home.tsx)
   route("teorico/:slug", "routes/teorico.tsx"),

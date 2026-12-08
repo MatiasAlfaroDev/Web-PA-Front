@@ -3,7 +3,6 @@ import { KeyRound } from "lucide-react";
 import type { Route } from "./+types/join";
 import { api, apiResult } from "~/lib/api";
 import { examTokenCookie, getExamToken, type ExamJoinResult } from "~/lib/exam";
-import { AuthShell } from "~/components/auth-shell";
 import { Button } from "~/components/ui/button";
 import { Input } from "~/components/ui/input";
 import { Label } from "~/components/ui/label";
@@ -48,18 +47,13 @@ export async function action({ request }: Route.ActionArgs) {
 
 export default function ExamJoin({ actionData }: Route.ComponentProps) {
   return (
-    <AuthShell>
+    <main className="flex min-h-svh items-center justify-center p-6">
       <Form method="post" className="w-full max-w-[400px] space-y-7">
         <div className="flex size-11 items-center justify-center rounded-xl bg-success-soft text-success-ink">
           <KeyRound className="size-5" />
         </div>
 
-        <div className="space-y-1.5">
-          <h2 className="page-title">Examen</h2>
-          <p className="text-sm text-muted-foreground">
-            Ingresá el código que te proporcionó el docente. Cada código es personal.
-          </p>
-        </div>
+        <h2 className="page-title">Examen</h2>
 
         {actionData?.error && (
           <p className="rounded-md bg-destructive/10 px-3 py-2 text-sm text-destructive">
@@ -80,20 +74,12 @@ export default function ExamJoin({ actionData }: Route.ComponentProps) {
             aria-invalid={actionData?.error ? true : undefined}
             required
           />
-          <p className="text-xs text-muted-foreground">
-            Podés escribirlo con o sin guiones. Al comenzar, el cronómetro del examen arranca.
-          </p>
         </div>
 
         <Button type="submit" className="h-11 w-full">
           Comenzar examen
         </Button>
-
-        <p className="text-center text-xs text-muted-foreground">
-          Este espacio usa un asistente que solo devuelve código. Todas las conversaciones quedan
-          registradas para revisión.
-        </p>
       </Form>
-    </AuthShell>
+    </main>
   );
 }
