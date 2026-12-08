@@ -158,7 +158,7 @@ export default function ExamDetail({ loaderData, actionData }: Route.ComponentPr
           {statusLabel[exam.status]}
         </Badge>
         <Button variant="outline" size="sm" asChild>
-          <Link to="/examen" target="_blank">
+          <Link to="/" target="_blank">
             <ExternalLink /> Página de ingreso
           </Link>
         </Button>

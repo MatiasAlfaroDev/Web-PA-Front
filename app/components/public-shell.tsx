@@ -23,7 +23,7 @@ export function PublicShell({ children }: { children: React.ReactNode }) {
     <div className="flex min-h-svh flex-col">
       <header className="sticky top-0 z-40 border-b bg-background/90 backdrop-blur">
         <nav className="relative mx-auto flex h-14 max-w-[1100px] items-center gap-6 px-6">
-          <Link to="/">
+          <Link to="/inicio">
             <SiteLogo />
           </Link>
 

@@ -78,13 +78,13 @@ export interface ExamJoinResult extends ExamPayload {
 export async function loadExamRoom(request: Request): Promise<{ token: string; payload: ExamPayload }> {
   const token = await getExamToken(request);
 
-  if (!token) throw redirect("/examen");
+  if (!token) throw redirect("/");
 
   try {
     const payload = await api<ExamPayload>("/exam/session", { token });
     return { token, payload };
   } catch {
-    throw redirect("/examen", { headers: { "Set-Cookie": await clearExamCookie() } });
+    throw redirect("/", { headers: { "Set-Cookie": await clearExamCookie() } });
   }
 }
 

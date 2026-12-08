@@ -53,13 +53,13 @@ const LANGUAGES = ["html", "css", "js", "java", "python", "php", "sql", "otro"];
 
 export async function action({ request }: Route.ActionArgs): Promise<ActionResult | Response> {
   const token = await getExamToken(request);
-  if (!token) throw redirect("/examen");
+  if (!token) throw redirect("/");
 
   const form = await request.formData();
   const intent = String(form.get("intent"));
 
   if (intent === "leave") {
-    return redirect("/examen", { headers: { "Set-Cookie": await clearExamCookie() } });
+    return redirect("/", { headers: { "Set-Cookie": await clearExamCookie() } });
   }
 
   if (intent === "chat") {

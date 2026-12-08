@@ -30,7 +30,7 @@ export default function Teorico({ loaderData }: Route.ComponentProps) {
 
   return (
     <PublicShell>
-      <BackLink to="/">Todas las clases</BackLink>
+      <BackLink to="/inicio">Todas las clases</BackLink>
 
       <div className="mb-5 flex flex-wrap items-baseline gap-x-3 gap-y-1">
         <span className="num text-sm text-muted-foreground">{lecture.number}</span>
