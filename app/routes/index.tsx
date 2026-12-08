@@ -62,7 +62,9 @@ export default function ExamJoin({ actionData }: Route.ComponentProps) {
         )}
 
         <div className="space-y-2">
-          <Label htmlFor="code">Código de acceso</Label>
+          <Label htmlFor="code" className="justify-center">
+            Código de acceso
+          </Label>
           <Input
             id="code"
             name="code"
