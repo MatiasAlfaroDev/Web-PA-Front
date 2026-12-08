@@ -82,6 +82,9 @@ export default function AdminLayout({ loaderData }: Route.ComponentProps) {
             <NavLink prefetch="intent" to="/admin/students" className={navClass}>
               Estudiantes
             </NavLink>
+            <NavLink prefetch="intent" to="/admin/exams" className={navClass}>
+              Exámenes
+            </NavLink>
             <NavLink prefetch="intent" to="/admin/settings" className={navClass}>
               Ajustes
             </NavLink>

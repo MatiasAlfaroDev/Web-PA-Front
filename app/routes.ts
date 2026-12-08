@@ -13,6 +13,10 @@ export default [
   route("teorico/:slug", "routes/teorico.tsx"),
   route("equipos", "routes/equipos.tsx"),
 
+  // Examen: público, se entra con el código que entrega el docente (sin cuenta)
+  route("examen", "routes/exam/join.tsx"),
+  route("examen/sala", "routes/exam/room.tsx"),
+
   // Auth
   route("login", "routes/login.tsx"),
   route("register", "routes/register.tsx"),
@@ -26,6 +30,7 @@ export default [
   route("app/live", "routes/live.tsx"),
   route("admin/challenges/:challengeId", "routes/admin/challenge-data.tsx"),
   route("admin/lessons/:lessonId", "routes/admin/lesson-data.tsx"),
+  route("admin/exams/:examId/export", "routes/admin/exam-export.tsx"),
 
   // Student area
   layout("routes/student/layout.tsx", [
@@ -54,6 +59,9 @@ export default [
       route("settings", "routes/admin/settings.tsx"),
       route("students", "routes/admin/students.tsx"),
       route("students/:studentId", "routes/admin/student-detail.tsx"),
+      route("exams", "routes/admin/exams.tsx"),
+      route("exams/:examId", "routes/admin/exam-detail.tsx"),
+      route("exams/:examId/sessions/:codeId", "routes/admin/exam-session.tsx"),
     ]),
   ]),
 ] satisfies RouteConfig;
